@@ -30,6 +30,7 @@ Im into web developing the last 10 years but this app was 100% vibe-coded with C
 - **Analysis options:** dB/oct slope, channel select (L+R, L or R), smoothing, display range, and freeze (Space).
 - **Spectrogram:** an optional scrolling view under the main plot.
 - **Cursor readout:** hover on desktop, or touch and drag on a phone.
+- **Light and dark theme:** switch with the moon / sun button; your choice is remembered.
 
 ### dB/oct slope setting
 

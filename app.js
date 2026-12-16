@@ -294,7 +294,10 @@ function buildGrid() {
 /* ---------- spectrogram ---------- */
 let sgLut = null, sgCol = null;
 function buildLut() {
-  const stops = [[0, [10, 13, 19]], [0.28, [24, 38, 86]], [0.52, [140, 44, 118]], [0.78, [255, 160, 60]], [1, [255, 246, 224]]];
+  // dark: ink > navy > magenta > amber > cream; light: paper > pale blue > violet > orange > dark brown
+  const stops = isLight()
+    ? [[0, [255, 255, 255]], [0.28, [180, 205, 240]], [0.52, [120, 70, 170]], [0.78, [215, 95, 20]], [1, [90, 30, 0]]]
+    : [[0, [10, 13, 19]], [0.28, [24, 38, 86]], [0.52, [140, 44, 118]], [0.78, [255, 160, 60]], [1, [255, 246, 224]]];
   sgLut = new Uint8ClampedArray(256 * 3);
   for (let i = 0; i < 256; i++) {
     const t = i / 255; let j = 0;
@@ -308,7 +311,8 @@ function layoutSg() {
   sgCv.width = Math.round(Math.max(50, r.width) * dpr); sgCv.height = Math.round(Math.max(20, r.height) * dpr);
   L.sgH = r.height;
   gx.setTransform(1, 0, 0, 1, 0, 0);
-  gx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (!sgLut) buildLut();
+  gx.fillStyle = `rgb(${sgLut[0]},${sgLut[1]},${sgLut[2]})`;
   gx.fillRect(0, 0, sgCv.width, sgCv.height);
   sgCol = gx.createImageData(1, sgCv.height);
   // frequency labels in the fixed left gutter
@@ -397,7 +401,9 @@ function timeStats() {
 
 /* ---------- drawing ---------- */
 const css = getComputedStyle(document.documentElement);
-const COL = { trace: css.getPropertyValue('--trace').trim(), hold: css.getPropertyValue('--hold').trim(), fg: css.getPropertyValue('--fg').trim(), panel: css.getPropertyValue('--panel').trim(), edge: css.getPropertyValue('--edge').trim() };
+const COL = {};
+function readColours() { ['trace', 'hold', 'fg', 'panel', 'edge'].forEach(k => COL[k] = css.getPropertyValue('--' + k).trim()); }
+readColours();
 
 function draw() {
   const { W, H, dpr, pl, pt, pw, ph } = L;
@@ -507,6 +513,19 @@ function frame(t) {
   if (dirty) { draw(); dirty = false; }
   if (t - lastRO > 125) { lastRO = t; if (kind && !frozen) ts = timeStats(); readouts(ts); }
 }
+
+/* ---------- theme ---------- */
+function isLight() { return document.documentElement.dataset.theme === 'light'; }
+const bTheme = $('#bTheme');
+function setTheme(light) {
+  if (light) document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
+  document.querySelector('meta[name=theme-color]').content = light ? '#eef1f5' : '#0a0d13';
+  bTheme.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  try { localStorage.setItem('spektre-theme', light ? 'light' : 'dark'); } catch (e) {}
+  readColours(); sgLut = null; buildLut(); layout();
+}
+bTheme.onclick = () => setTheme(!isLight());
+bTheme.setAttribute('aria-label', isLight() ? 'Switch to dark theme' : 'Switch to light theme');
 
 /* ---------- UI wiring ---------- */
 function syncControls() {
