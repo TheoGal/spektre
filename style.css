@@ -10,21 +10,23 @@
   --warn:#ff7a66;
   --edge-hi:#3a4558;
   --led:#2b3444;
+  --ctl:#10151e;
   --f-label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-num:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#eef1f5;
+  --bg:#d2e3f5;
   --panel:#ffffff;
-  --edge:#d3d9e3;
+  --ctl:#f2f7fd;
+  --edge:#b8cce4;
   --fg:#1b2130;
   --muted:#5f6b7e;
   --trace:#b87000;
   --hold:#1b86c4;
   --warn:#d4432f;
-  --edge-hi:#aeb8c8;
-  --led:#c9d0db;
+  --edge-hi:#90a8c8;
+  --led:#c3d0e0;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -48,7 +50,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 var(--f-label);
 :root[data-theme="light"] .theme .sun{display:block}
 :root[data-theme="light"] .theme .moon{display:none}
 button,.btn{font:600 13px/1 var(--f-label);letter-spacing:.07em;text-transform:uppercase;color:var(--fg);
-  background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:7px 10px;cursor:pointer;
+  background:var(--ctl);border:1px solid var(--edge);border-radius:4px;padding:7px 10px;cursor:pointer;
   display:inline-flex;align-items:center;gap:7px;touch-action:manipulation}
 button:hover:not(:disabled){border-color:var(--edge-hi)}
 button:focus-visible,select:focus-visible{outline:2px solid var(--hold);outline-offset:2px}
@@ -60,7 +62,7 @@ button.stop{color:var(--muted)}
 .split{display:inline-flex}
 .split:has(.devpick:not([hidden])) #bMic{border-radius:4px 0 0 4px}
 .devpick{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;margin-left:-1px;
-  background:var(--panel);border:1px solid var(--edge);border-radius:0 4px 4px 0;color:var(--muted);font-size:12px}
+  background:var(--ctl);border:1px solid var(--edge);border-radius:0 4px 4px 0;color:var(--muted);font-size:12px}
 .devpick:hover{border-color:var(--edge-hi);color:var(--fg)}
 #bMic[aria-pressed="true"] + .devpick{border-color:var(--trace);color:var(--trace)}
 .devpick:focus-within{outline:2px solid var(--hold);outline-offset:2px}
@@ -68,7 +70,7 @@ button.stop{color:var(--muted)}
 
 .readouts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--edge);
   border:1px solid var(--edge);border-radius:6px;overflow:hidden}
-.ro{background:var(--panel);padding:5px 10px;min-width:0}
+.ro{background:var(--ctl);padding:5px 10px;min-width:0}
 .ro small{display:block;color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase}
 .ro output{display:block;font:600 14px/1.3 var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ro.key output{color:var(--trace)}
@@ -86,7 +88,7 @@ button.stop{color:var(--muted)}
 .controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px}
 .ctl{display:flex;flex-direction:column;gap:3px}
 .ctl label{color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase}
-select{font:12px var(--f-num);color:var(--fg);background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:5px 7px;max-width:100%}
+select{font:12px var(--f-num);color:var(--fg);background:var(--ctl);border:1px solid var(--edge);border-radius:4px;padding:5px 7px;max-width:100%}
 input[type=range]{accent-color:var(--trace);width:120px}
 .ctl .val{font:12px var(--f-num);color:var(--fg)}
 .status{font:12px/1.5 var(--f-num);color:var(--muted);min-height:1.5em;overflow-wrap:anywhere}

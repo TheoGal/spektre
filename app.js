@@ -519,7 +519,7 @@ function isLight() { return document.documentElement.dataset.theme === 'light'; 
 const bTheme = $('#bTheme');
 function setTheme(light) {
   if (light) document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
-  document.querySelector('meta[name=theme-color]').content = light ? '#eef1f5' : '#0a0d13';
+  document.querySelector('meta[name=theme-color]').content = light ? '#d2e3f5' : '#0a0d13';
   bTheme.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
   try { localStorage.setItem('spektre-theme', light ? 'light' : 'dark'); } catch (e) {}
   readColours(); sgLut = null; buildLut(); layout();
