@@ -8,9 +8,24 @@
   --trace:#ffb547;
   --hold:#7fd3ff;
   --warn:#ff7a66;
+  --edge-hi:#3a4558;
+  --led:#2b3444;
   --f-label:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-num:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --bg:#eef1f5;
+  --panel:#ffffff;
+  --edge:#d3d9e3;
+  --fg:#1b2130;
+  --muted:#5f6b7e;
+  --trace:#b87000;
+  --hold:#1b86c4;
+  --warn:#d4432f;
+  --edge-hi:#aeb8c8;
+  --led:#c9d0db;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -26,13 +41,19 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 var(--f-label);
 .brand span{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 
 .sources{display:flex;flex-wrap:wrap;gap:6px}
+.theme{padding:0;width:30px;height:28px;justify-content:center;color:var(--fg)}
+.theme svg{width:16px;height:16px;fill:currentColor;stroke:currentColor}
+.theme:hover{color:var(--trace)}
+.theme .sun{display:none}
+:root[data-theme="light"] .theme .sun{display:block}
+:root[data-theme="light"] .theme .moon{display:none}
 button,.btn{font:600 13px/1 var(--f-label);letter-spacing:.07em;text-transform:uppercase;color:var(--fg);
   background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:7px 10px;cursor:pointer;
   display:inline-flex;align-items:center;gap:7px;touch-action:manipulation}
-button:hover:not(:disabled){border-color:#3a4558}
+button:hover:not(:disabled){border-color:var(--edge-hi)}
 button:focus-visible,select:focus-visible{outline:2px solid var(--hold);outline-offset:2px}
 button:disabled{opacity:.4;cursor:not-allowed}
-button .led{width:7px;height:7px;border-radius:50%;background:#2b3444;flex:none}
+button .led{width:7px;height:7px;border-radius:50%;background:var(--led);flex:none}
 button[aria-pressed="true"]{border-color:var(--trace);color:var(--trace)}
 button[aria-pressed="true"] .led{background:var(--trace);box-shadow:0 0 8px var(--trace)}
 button.stop{color:var(--muted)}
@@ -40,7 +61,7 @@ button.stop{color:var(--muted)}
 .split:has(.devpick:not([hidden])) #bMic{border-radius:4px 0 0 4px}
 .devpick{position:relative;display:inline-flex;align-items:center;justify-content:center;width:28px;margin-left:-1px;
   background:var(--panel);border:1px solid var(--edge);border-radius:0 4px 4px 0;color:var(--muted);font-size:12px}
-.devpick:hover{border-color:#3a4558;color:var(--fg)}
+.devpick:hover{border-color:var(--edge-hi);color:var(--fg)}
 #bMic[aria-pressed="true"] + .devpick{border-color:var(--trace);color:var(--trace)}
 .devpick:focus-within{outline:2px solid var(--hold);outline-offset:2px}
 .devpick select{position:absolute;inset:0;width:100%;height:100%;max-width:none;padding:0;opacity:0;cursor:pointer;font-size:16px}

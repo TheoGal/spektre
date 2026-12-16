@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('spektre-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#eef1f5'}}catch(e){}</script>
 </head>
 <body>
 <div class="app">
@@ -29,6 +30,10 @@
       <button id="bFile" type="button" aria-pressed="false"><i class="led"></i>File</button>
       <button id="bStop" type="button" class="stop">Stop</button>
       <input id="fileIn" type="file" accept="audio/*,video/*" hidden>
+      <button id="bTheme" type="button" class="theme" title="Switch light / dark theme" aria-label="Switch to light theme">
+        <svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path stroke="none" d="M10.5 1.2A7 7 0 1 0 14.8 11 5.6 5.6 0 0 1 10.5 1.2z"/></svg>
+        <svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" stroke="none"/><path fill="none" stroke-width="1.5" stroke-linecap="round" d="M8 .9v1.9M8 13.2v1.9M.9 8h1.9M13.2 8h1.9M3 3l1.3 1.3M11.7 11.7 13 13M3 13l1.3-1.3M11.7 4.3 13 3"/></svg>
+      </button>
     </div>
   </header>
 
